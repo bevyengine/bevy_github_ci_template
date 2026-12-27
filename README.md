@@ -68,7 +68,30 @@ If you would like to use the GitHub workflows included here for your own project
 1. The release workflow relies on the `index.html` file under `/wasm` for web builds
 2. Make sure that the env variable `binary` ([release.yaml](.github/workflows/release.yaml#L10)) matches the name of your binary
 3. Adapt the used toolchain if you are using nightly
-4. In your GitHub repo's settings, under `Actions -> General` make sure "Read and Write permissions" is selected under "Workflow permissions" near the bottom. This fixes the error `Error: Resource not accessible by integration`.
+4. Follow the publishing setup below if you want to attach builds to GitHub releases.
+
+### Publish on GitHub releases
+
+Publishing to GitHub releases is enabled by default in
+[`release.yaml`](./.github/workflows/release.yaml) with
+`env.add_binaries_to_github_release: true`.
+
+1. In your repository, open Settings → Actions → General and select
+   "Read and write permissions" under Workflow permissions, so the
+   workflow's built-in `GITHUB_TOKEN` can upload release assets. Check
+   your repository or organization policy if this setting is unavailable.
+2. Set `env.binary` to the name of your game's executable.
+3. Create and push a tag as shown in [Git Tag from the CLI](#git-tag-from-the-cli).
+
+The Release workflow builds each configured platform and attaches its package
+to the GitHub release for that tag. Find the packages under Assets on the
+release page. If an upload fails with
+`Error: Resource not accessible by integration`, check the workflow
+permissions in step 1.
+
+To build packages without uploading them to a GitHub release, set
+`env.add_binaries_to_github_release` to `false`. The packages are still
+available as artifacts on the workflow run's Actions page.
 
 
 ### Publish on itch.io
